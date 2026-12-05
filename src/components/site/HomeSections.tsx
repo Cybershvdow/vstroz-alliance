@@ -67,7 +67,7 @@ export async function TeamsGrid() {
               <div className="mt-auto pt-6">
                 <Link
                   href={`/games/${g.slug}`}
-                  className="font-display text-[0.72rem] font-bold uppercase tracking-[0.2em] text-gold transition after:absolute after:inset-0 after:content-[''] group-hover:text-gold-bright"
+                  className="inline-flex items-center gap-2 border-b border-gold/30 py-2.5 font-display text-[0.72rem] font-semibold uppercase tracking-[0.22em] text-gold-bright transition after:absolute after:inset-0 after:content-[''] group-hover:border-accent-hover"
                 >
                   Open {g.short ?? g.name} →
                 </Link>
@@ -92,7 +92,7 @@ export async function TeamsGrid() {
         <div className={`mt-12 grid gap-4 ${gridCols(first.length)}`}>{first.map(card)}</div>
         {rest.length > 0 && (
           <details className="group/more mt-4">
-            <summary className="cut-sm mx-auto flex w-fit cursor-pointer list-none items-center gap-2 border border-gold/35 bg-white/[0.03] px-6 py-3 font-display text-sm font-bold uppercase tracking-[0.14em] text-text transition hover:border-gold/70 [&::-webkit-details-marker]:hidden">
+            <summary className="btn btn-secondary mx-auto flex w-fit cursor-pointer list-none px-7 py-3.5 text-[0.72rem] [&::-webkit-details-marker]:hidden">
               <span className="group-open/more:hidden">Show {rest.length} more {rest.length === 1 ? "game" : "games"}</span>
               <span className="hidden group-open/more:inline">Show fewer games</span>
               <span aria-hidden className="transition group-open/more:rotate-180">▾</span>
@@ -122,7 +122,7 @@ export async function CommunityTiles() {
             <h2 className="display mt-3 text-3xl md:text-4xl">The crew lives on Discord.</h2>
             <p className="mt-3 max-w-lg text-sm text-muted md:text-base">{identity.audience} Events are called there, votes are announced there, and every new member gets their intro there.</p>
             <div className="mt-6 flex flex-wrap items-center gap-3">
-              <a href={site.discordInvite} target="_blank" rel="noreferrer" className="cut-sm inline-flex items-center gap-2 bg-[#5865F2] px-6 py-3 font-display text-[0.8rem] font-bold uppercase tracking-[0.16em] text-white hover:brightness-110">
+              <a href={site.discordInvite} target="_blank" rel="noreferrer" className="btn btn-primary px-7 py-3.5 text-[0.74rem]">
                 <DiscordIcon className="h-4 w-4" /> Join the Discord
               </a>
               <span className="text-sm text-muted">
@@ -140,7 +140,7 @@ export async function CommunityTiles() {
           <div className="mt-6 flex flex-wrap gap-2">
             {socials.length === 0 && <span className="text-xs text-dim">Channels announced at launch.</span>}
             {socials.map(([k, url]) => (
-              <a key={k} href={url} target="_blank" rel="noreferrer" className="cut-sm border border-gold/35 bg-white/[0.03] px-4 py-2 font-display text-[0.7rem] font-bold uppercase tracking-[0.18em] hover:border-gold/70">
+              <a key={k} href={url} target="_blank" rel="noreferrer" className="btn btn-secondary min-h-11 px-4 py-2 text-[0.66rem]">
                 {SOCIAL_LABEL[k] ?? k}
               </a>
             ))}
@@ -215,9 +215,18 @@ export async function Command() {
   leaders.sort((a, b) => allianceRank(a).order - allianceRank(b).order);
 
   return (
-    <section className="relative border-y border-line bg-bg-2 py-24">
-      <div className="mx-auto max-w-7xl px-4 md:px-6">
-        <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+    <section className="relative isolate overflow-hidden border-y border-line bg-bg-2 pb-24">
+      {/* The war hall: a wide photograph the heading sits on, fading into the cards. */}
+      <div className="relative h-[46svh] min-h-80 md:h-[62svh]">
+        <picture>
+          <source media="(max-width: 767px)" srcSet="/images/lux/hall-m.webp" />
+          { }
+          <img src="/images/lux/hall.webp" alt="" width={2400} height={1029} loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
+        </picture>
+        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(10,9,16,0.35)_0%,rgba(10,9,16,0.1)_40%,var(--color-bg-2)_100%)]" />
+      </div>
+      <div className="relative -mt-40 mx-auto max-w-7xl px-4 md:-mt-48 md:px-6">
+        <div className="reveal flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <SectionHeading eyebrow="Command" title="The Round Table." text="Every General and Captain has a seat. Orders, votes, and disputes are settled here, on the record." />
           <ButtonLink href="/roster" variant="secondary">
             Full roster <ArrowIcon />

@@ -51,13 +51,13 @@ export function PortalShell({
             </div>
           </div>
           <div className="mt-4 flex gap-2">
-            <Link href="/" className="cut-sm flex-1 border border-line-strong px-3 py-2 text-center font-display text-xs font-bold uppercase tracking-[0.14em] text-muted hover:text-text">
+            <Link href="/" className="btn btn-secondary min-h-11 flex-1 px-3 py-2 text-[0.66rem] md:min-h-0">
               Site
             </Link>
             <form action={logoutAction} className="flex-1">
               <SignOutButton
                 scope={user.username}
-                className="cut-sm w-full border border-line-strong px-3 py-2 font-display text-xs font-bold uppercase tracking-[0.14em] text-muted hover:border-danger hover:text-danger"
+                className="btn btn-secondary min-h-11 w-full px-3 py-2 text-[0.66rem] hover:!border-danger hover:!text-danger md:min-h-0"
               />
             </form>
           </div>

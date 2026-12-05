@@ -7,7 +7,7 @@ export function DiscordButton({ href, children, className = "", external = false
     <a
       href={href}
       {...(external ? { target: "_blank", rel: "noreferrer" } : {})}
-      className={`cut-sm inline-flex items-center justify-center gap-2 bg-[#5865F2] px-5 py-3 font-display text-sm font-bold uppercase tracking-[0.14em] text-white transition hover:brightness-110 ${className}`}
+      className={`btn btn-primary px-6 py-3.5 text-[0.72rem] ${className}`}
     >
       <DiscordIcon className="h-5 w-5" /> {children}
     </a>

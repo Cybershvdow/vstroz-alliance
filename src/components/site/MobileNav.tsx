@@ -54,10 +54,10 @@ export function MobileNav({
               </Link>
             ))}
             <div className="mt-5 flex flex-col gap-3">
-              <Link href={portalHref} onClick={close} className="cut-sm bg-accent px-5 py-3 text-center font-display text-base font-bold uppercase tracking-[0.14em] text-white">
+              <Link href={portalHref} onClick={close} className="btn btn-primary px-5 py-3.5 text-[0.78rem]">
                 {portalLabel}
               </Link>
-              <a href={discord} target="_blank" rel="noreferrer" className="cut-sm border border-line-strong px-5 py-3 text-center font-display text-base font-bold uppercase tracking-[0.14em]">
+              <a href={discord} target="_blank" rel="noreferrer" className="btn btn-secondary px-5 py-3.5 text-[0.78rem]">
                 Join Discord
               </a>
             </div>

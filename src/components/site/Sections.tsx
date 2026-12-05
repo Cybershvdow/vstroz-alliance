@@ -57,17 +57,12 @@ export async function Hero() {
             <span className="display-gold">Every world.</span>
           </h1>
           <p className="rise rise-3 mt-7 max-w-xl text-base leading-relaxed text-muted md:text-lg">{site.tagline}</p>
-          <div className="rise rise-4 mt-9 flex flex-wrap gap-3">
+          <div className="rise rise-4 mt-10 flex flex-wrap gap-5">
             <ButtonLink href="/register" size="lg">
               Join the alliance <ArrowIcon />
             </ButtonLink>
-            <a
-              href={site.discordInvite}
-              target="_blank"
-              rel="noreferrer"
-              className="cut-sm inline-flex items-center gap-2 border border-gold/35 bg-white/[0.03] px-7 py-3.5 font-display text-[0.86rem] font-bold uppercase tracking-[0.16em] text-text backdrop-blur hover:border-gold/70 hover:bg-white/[0.06]"
-            >
-              <DiscordIcon /> Discord
+            <a href={site.discordInvite} target="_blank" rel="noreferrer" className="btn btn-secondary px-8 py-4 text-[0.78rem]">
+              <DiscordIcon className="h-4 w-4" /> Discord
             </a>
           </div>
         </div>
@@ -157,18 +152,29 @@ export function Marquee() {
 
 export function Pillars() {
   return (
-    <section className="mx-auto max-w-7xl px-4 py-24 md:px-6">
-      <SectionHeading eyebrow="Who we are" title={<>Built to win. Built to last.</>} text="Four rules every member lives by, in every game we play." />
-      <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {pillars.map((p, i) => (
-          <div key={p.title} className="panel cut group relative overflow-hidden p-6 transition hover:-translate-y-1">
-            <span className="display absolute right-4 top-3 text-5xl text-gold/[0.07] transition group-hover:text-gold/[0.16]">0{i + 1}</span>
-            <span className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-gold/40 bg-[radial-gradient(circle_at_30%_25%,rgba(155,77,255,0.25),transparent_70%)] text-xl text-gold-bright">{p.icon}</span>
-            <h3 className="display mt-5 text-2xl">{p.title}</h3>
-            <p className="mt-3 text-sm leading-relaxed text-muted">{p.text}</p>
-          </div>
-        ))}
+    <section className="mx-auto grid max-w-7xl gap-14 px-4 py-24 md:px-6 md:py-32 lg:grid-cols-[1fr_0.85fr] lg:gap-20">
+      <div>
+        <SectionHeading eyebrow="Who we are" title={<>Built to win. Built to last.</>} text="Four rules every member lives by, in every game we play." />
+        {/* An editorial numbered list instead of four look-alike cards. */}
+        <ol className="mt-14 border-t border-line">
+          {pillars.map((p, i) => (
+            <li key={p.title} className="reveal group grid grid-cols-[3.5rem_1fr] gap-x-4 border-b border-line py-8 md:grid-cols-[5rem_1fr]">
+              <span className="serif text-4xl leading-none text-gold/60 transition group-hover:text-accent-hover md:text-5xl">{String(i + 1).padStart(2, "0")}</span>
+              <div>
+                <h3 className="display text-2xl md:text-[1.7rem]">{p.title}</h3>
+                <p className="mt-2 max-w-lg leading-relaxed text-muted">{p.text}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
       </div>
+      <figure className="reveal relative hidden lg:block">
+        <div className="sticky top-28">
+          <div className="absolute -inset-3 border border-line" aria-hidden />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/images/lux/armor.webp" alt="Gauntleted hands buckling engraved black plate armor" width={1200} height={1607} loading="lazy" decoding="async" className="relative aspect-[3/4] w-full object-cover" />
+        </div>
+      </figure>
     </section>
   );
 }
@@ -251,17 +257,22 @@ export function Milestones() {
 
 export function JoinCTA() {
   return (
-    <section className="mx-auto max-w-7xl px-4 md:px-6">
-      <div className="panel cut relative overflow-hidden p-10 md:p-16">
-        <div className="bg-glow-accent ember absolute inset-0" />
-        <div className="bg-rays absolute inset-0 opacity-70" />
-        <div className="relative flex flex-col items-start gap-8 lg:flex-row lg:items-center lg:justify-between">
+    <section className="relative isolate overflow-hidden">
+      <picture>
+        <source media="(max-width: 767px)" srcSet="/images/lux/banner-m.webp" />
+        { }
+        <img src="/images/lux/banner.webp" alt="" width={2400} height={1029} loading="lazy" decoding="async" className="absolute inset-0 -z-10 h-full w-full object-cover object-[30%_center]" />
+      </picture>
+      <div className="photo-scrim photo-scrim-r absolute inset-0 -z-10" />
+      <div className="mx-auto flex min-h-[78svh] max-w-7xl items-center px-4 py-28 md:px-6">
+        <div className="reveal flex max-w-2xl flex-col items-start gap-10 lg:ml-auto lg:text-right lg:items-end">
           <div>
-            <p className="eyebrow">Recruitment open</p>
-            <h2 className="display mt-4 text-4xl md:text-5xl">
+            <p className="eyebrow lg:justify-end">Recruitment open</p>
+            <h2 className="display mt-6 text-5xl md:text-7xl">
               Earn the <span className="display-gold">banner.</span>
             </h2>
-            <p className="mt-4 max-w-xl text-muted">
+            <p className="serif mt-6 text-2xl text-gold-bright md:text-3xl">You do not buy in. You get voted in.</p>
+            <p className="mt-5 max-w-xl text-muted lg:ml-auto">
               Create an account and you are a Member of the alliance: pick your games, post content, vote, build your profile. Veteran and Elite
               are voted in by the alliance, and a General has the last say.
             </p>

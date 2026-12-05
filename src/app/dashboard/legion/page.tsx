@@ -138,7 +138,7 @@ export default async function LegionPage({ searchParams }: { searchParams: Promi
               href={site.discordInvite}
               target="_blank"
               rel="noreferrer"
-              className="cut-sm mt-4 inline-flex items-center gap-2 bg-[#5865F2] px-5 py-2.5 font-display text-sm font-bold uppercase tracking-[0.14em] text-white"
+              className="btn btn-primary mt-4 px-5 py-2.5 text-[0.68rem]"
             >
               <DiscordIcon className="h-4 w-4" /> Join the Discord
             </a>

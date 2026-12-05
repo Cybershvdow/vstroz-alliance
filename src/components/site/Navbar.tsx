@@ -41,7 +41,7 @@ export async function Navbar() {
           </a>
           <Link
             href={portalHref}
-            className="cut-sm whitespace-nowrap bg-[linear-gradient(180deg,#b78bff_0%,#8b3dff_48%,#5b21b6_100%)] px-4 py-2.5 xl:px-5 font-display text-[0.72rem] font-bold uppercase tracking-[0.18em] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.55)] hover:brightness-[1.07]"
+            className="btn btn-primary px-5 py-2.5 text-[0.66rem] xl:px-6"
           >
             {portalLabel}
           </Link>

@@ -19,7 +19,7 @@ export function Footer() {
               href={site.discordInvite}
               target="_blank"
               rel="noreferrer"
-              className="cut-sm inline-flex items-center gap-2 bg-[#5865F2] px-4 py-2 font-display text-sm font-bold uppercase tracking-[0.14em] text-white hover:brightness-110"
+              className="btn btn-primary min-h-11 px-5 py-2.5 text-[0.66rem]"
             >
               <DiscordIcon className="h-4 w-4" /> Join Discord
             </a>
@@ -29,7 +29,7 @@ export function Footer() {
                 href={url}
                 target="_blank"
                 rel="noreferrer"
-                className="cut-sm border border-line-strong px-4 py-2 font-display text-sm font-bold uppercase tracking-[0.14em] text-muted hover:text-text"
+                className="btn btn-secondary min-h-11 px-5 py-2.5 text-[0.66rem]"
               >
                 {name}
               </a>
@@ -42,7 +42,7 @@ export function Footer() {
           <ul className="space-y-2.5">
             {nav.map((n) => (
               <li key={n.href}>
-                <Link href={n.href} className="text-sm text-muted transition hover:text-text">
+                <Link href={n.href} className="inline-block py-1 text-sm text-muted transition hover:text-text">
                   {n.label}
                 </Link>
               </li>

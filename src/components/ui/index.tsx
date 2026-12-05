@@ -6,23 +6,21 @@ import type { ComponentProps, ReactNode } from "react";
 type Variant = "primary" | "secondary" | "ghost" | "gold" | "danger";
 type Size = "sm" | "md" | "lg";
 
-const base =
-  "inline-flex items-center justify-center gap-2 font-display font-bold uppercase tracking-[0.16em] transition-all duration-200 select-none disabled:opacity-50 disabled:pointer-events-none cut-sm";
+/* Looks live in globals.css (.btn + .btn-<variant>): framed hairline, light sweep, square edges. */
+const base = "btn";
 
 const variants: Record<Variant, string> = {
-  primary:
-    "bg-[linear-gradient(180deg,#b78bff_0%,#8b3dff_48%,#5b21b6_100%)] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.55),0_10px_28px_-12px_rgba(155,77,255,0.75)] hover:brightness-[1.07] hover:-translate-y-px",
-  secondary:
-    "bg-white/[0.03] text-text border border-gold/35 shadow-[inset_0_1px_0_rgba(255,255,255,0.04)] hover:border-gold/70 hover:bg-white/[0.06] hover:-translate-y-px",
-  ghost: "text-muted hover:text-text hover:bg-white/5",
-  gold: "bg-[linear-gradient(180deg,#f1f2f5,#c9ccd6_55%,#9a9fab)] text-[#121018] shadow-[inset_0_1px_0_rgba(255,255,255,0.25),0_10px_28px_-12px_rgba(155,77,255,0.8)] hover:brightness-110 hover:-translate-y-px",
-  danger: "bg-danger/10 text-danger border border-danger/30 hover:bg-danger/20",
+  primary: "btn-primary",
+  secondary: "btn-secondary",
+  ghost: "btn-ghost",
+  gold: "btn-gold",
+  danger: "btn-danger",
 };
 
 const sizes: Record<Size, string> = {
-  sm: "text-[0.68rem] px-3.5 py-2",
-  md: "text-[0.78rem] px-5 py-2.5",
-  lg: "text-[0.86rem] px-7 py-3.5",
+  sm: "text-[0.68rem] px-4 py-2 min-h-11 md:min-h-0 md:text-[0.64rem]",
+  md: "text-[0.72rem] px-6 py-3 min-h-11 md:min-h-0",
+  lg: "text-[0.78rem] px-8 py-4",
 };
 
 export function Button({
@@ -61,7 +59,7 @@ const tones: Record<Tone, string> = {
 export function Badge({ tone = "neutral", children, className = "" }: { tone?: Tone; children: ReactNode; className?: string }) {
   return (
     <span
-      className={`inline-flex items-center gap-1.5 rounded-[2px] border px-2 py-0.5 font-sans text-[0.62rem] font-bold uppercase tracking-[0.18em] ${tones[tone]} ${className}`}
+      className={`inline-flex items-center gap-1.5 rounded-[2px] border px-2 py-0.5 font-sans text-[0.68rem] md:text-[0.62rem] font-bold uppercase tracking-[0.18em] ${tones[tone]} ${className}`}
     >
       {children}
     </span>
