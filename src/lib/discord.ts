@@ -135,7 +135,7 @@ export async function listGuildMemberIds(): Promise<Set<string> | null> {
   return ids;
 }
 
-export type SyncResult = { ok: boolean; checked: number; removed: number; restored: number; at: Date; error?: string };
+export type SyncResult = { ok: boolean; checked: number; removed: number; restored: number; at: Date; error?: string; discordMembers?: number };
 
 const g = globalThis as unknown as { __vztLastDiscordSync?: SyncResult | null };
 export function lastDiscordSync(): SyncResult | null {
@@ -186,7 +186,7 @@ export async function reconcileDiscord(): Promise<SyncResult> {
       restored++;
     }
   }
-  g.__vztLastDiscordSync = { ok: true, checked: linked.length, removed, restored, at };
+  g.__vztLastDiscordSync = { ok: true, checked: linked.length, removed, restored, at, discordMembers: ids.size };
   if (removed || restored) console.log(`[discord] sync: ${removed} removed, ${restored} restored`);
   return g.__vztLastDiscordSync;
 }

@@ -50,6 +50,23 @@ try {
       fs.writeFileSync(marker3, `${new Date().toISOString()} guild leader ${lead.count}, removed from guild ${out.count}\n`);
       console.log(`[bootstrap] Aion guild: leader set on ${lead.count}, removed from the guild ${out.count}`);
     }
+    // Owner (2026-12-10): Cybershvdow no longer shows as playing Aion. Removes only his Aion tag. Runs once.
+    const marker5 = path.join(path.dirname(marker), ".fixup-cybershvdow-no-aion-2026-12-10");
+    if (!fs.existsSync(marker5)) {
+      const me = await db.user.findUnique({ where: { username: "cybershvdow" }, select: { id: true, playedGames: true, game: true } });
+      if (me) {
+        let tags = [];
+        try {
+          tags = JSON.parse(me.playedGames ?? "[]");
+        } catch {
+          tags = [];
+        }
+        const kept = (Array.isArray(tags) ? tags : []).filter((t) => t !== "Aion");
+        await db.user.update({ where: { id: me.id }, data: { playedGames: JSON.stringify(kept), ...(me.game === "Aion" ? { game: null, gameClass: null } : {}) } });
+      }
+      fs.writeFileSync(marker5, `${new Date().toISOString()} removed Aion tag from cybershvdow: ${me ? 1 : 0}\n`);
+      console.log(`[bootstrap] cybershvdow Aion tag removed: ${me ? 1 : 0}`);
+    }
   }
   // Owner's rule (2026-10-12): a website account is a Member; Recruit means "in the Discord, no account". Safe on every start.
   const lifted = await db.user.updateMany({ where: { tier: "RECRUIT" }, data: { tier: "MEMBER" } });

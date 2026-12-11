@@ -2,6 +2,7 @@ import Link from "next/link";
 import { gridCols } from "@/components/site/Sections";
 import { db } from "@/lib/db";
 import { site, games, identity } from "@/lib/site";
+import { lastDiscordSync } from "@/lib/discord";
 import { ENABLED_GAMES, allianceRank, playedGamesOf } from "@/lib/constants";
 import { formatDate } from "@/lib/format";
 import { avatarUrl } from "@/lib/avatar";
@@ -111,6 +112,8 @@ const SOCIAL_LABEL: Record<string, string> = { youtube: "YouTube", twitch: "Twit
 
 export async function CommunityTiles() {
   const memberCount = await db.user.count({ where: { discordLeftAt: null } });
+  // Everyone in the Discord server, read by the membership sync every 5 minutes (shown once the first sync has run).
+  const discordCount = lastDiscordSync()?.discordMembers;
   const socials = Object.entries(site.social).filter(([, url]) => url);
   return (
     <section className="mx-auto max-w-7xl px-4 py-16 md:px-6">
@@ -128,6 +131,11 @@ export async function CommunityTiles() {
               <span className="text-sm text-muted">
                 <span className="display display-gold text-2xl">{memberCount}</span> alliance members
               </span>
+              {!!discordCount && (
+                <span className="text-sm text-muted">
+                  <span className="display display-gold text-2xl">{discordCount}</span> in the Discord
+                </span>
+              )}
             </div>
           </div>
         </div>
