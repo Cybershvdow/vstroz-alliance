@@ -117,8 +117,6 @@ export async function welcomeNewDiscordMembers(members: { user: { id: string; bo
       `1. Say hi and tell us what you play.
 ` +
       `2. Want to be a Member? Make an account at ${siteUrl("/register")} and use the same name you have here.
-` +
-      `3. Play Aion? Apply for the guild from your account after you sign up.
 
 ` +
       (recruiterRoleId ? `<@&${recruiterRoleId}> come say hello.` : "Someone from the team will say hello soon.");
