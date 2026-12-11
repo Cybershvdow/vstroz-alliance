@@ -1,5 +1,7 @@
 import "server-only";
 import crypto from "node:crypto";
+import fs from "node:fs";
+import path from "node:path";
 import bcrypt from "bcryptjs";
 import { db } from "@/lib/db";
 
@@ -186,7 +188,41 @@ export async function reconcileDiscord(): Promise<SyncResult> {
       restored++;
     }
   }
+  await grantPendingSpecialties().catch((e) => console.error("[discord] pending jobs failed", e));
   g.__vztLastDiscordSync = { ok: true, checked: linked.length, removed, restored, at, discordMembers: ids.size };
   if (removed || restored) console.log(`[discord] sync: ${removed} removed, ${restored} restored`);
   return g.__vztLastDiscordSync;
+}
+
+/** Give a promised job (site.pendingSpecialties) to the matching account, once. A marker file next to the database
+    remembers who already got it, so an officer who later removes the job is not overruled. */
+async function grantPendingSpecialties() {
+  const { site } = await import("@/lib/site");
+  const dbFile = (process.env.DATABASE_URL || "").replace(/^file:/, "");
+  if (!site.pendingSpecialties.length || !dbFile) return;
+  const marker = path.join(path.dirname(path.isAbsolute(dbFile) ? dbFile : path.resolve("prisma", dbFile)), ".granted-specialties.json");
+  let done: string[] = [];
+  try {
+    done = JSON.parse(fs.readFileSync(marker, "utf8"));
+  } catch {
+    done = [];
+  }
+  const norm = (v?: string | null) => (v ?? "").trim().toLowerCase().replace(/^@/, "").replace(/#\d+$/, "");
+  const users = await db.user.findMany({ where: { discordLeftAt: null }, select: { id: true, username: true, displayName: true, discord: true, discordUsername: true, specialties: true } });
+  for (const p of site.pendingSpecialties) {
+    const tag = `${norm(p.name)}:${p.key}`;
+    if (done.includes(tag)) continue;
+    const u = users.find((x) => [x.username, x.displayName, x.discord, x.discordUsername].some((v) => norm(v) === norm(p.name)));
+    if (!u) continue;
+    let keys: string[] = [];
+    try {
+      keys = JSON.parse(u.specialties ?? "[]");
+    } catch {
+      keys = [];
+    }
+    if (!keys.includes(p.key)) await db.user.update({ where: { id: u.id }, data: { specialties: JSON.stringify([...keys, p.key]) } });
+    done.push(tag);
+    fs.writeFileSync(marker, JSON.stringify(done));
+    console.log(`[discord] gave ${u.displayName} the ${p.key} job they were promised`);
+  }
 }
