@@ -106,20 +106,6 @@ export const games: {
   focus: string[];
 }[] = [
   {
-    slug: "aion",
-    name: "Aion",
-    short: "Aion",
-    status: "active",
-    badge: "Vstroz Legion",
-    genre: "MMORPG · NCSOFT",
-    facts: [
-      ["Faction", "Decided at launch"],
-      ["Server", "Decided at launch"],
-    ],
-    desc: "The first game the alliance officially builds a guild website for. Legion structure, siege rosters, dungeon groups, and class leads. Details lock in as the game rolls out.",
-    focus: ["Fortress Sieges", "Abyss PvP", "Endgame Dungeons", "Legion Progression"],
-  },
-  {
     slug: "apex-legends",
     name: "Apex Legends",
     short: "Apex",
@@ -270,11 +256,9 @@ export const rules = {
       title: "Ranks",
       items: [
         "Everyone in the Discord is a Recruit. Make an account on the website and you are a Member. Ranks belong to the alliance, not to one game.",
-        "Each game faction has its own application. Right now that is Aion.",
         "Veteran and Elite are decided by a vote of the alliance. Every member and officer votes. A General has the last say.",
         "Elite is the competitive roster. A spot is earned by vote and can be lost.",
         "Captain and General are command ranks above the ladder.",
-        "The Vstroz Legion is our Aion guild. Joining it unlocks match signups and guild roles. It does not change your rank.",
         "Anyone who holds a guild role must keep it up to remain part of the crew.",
       ],
     },
@@ -299,7 +283,7 @@ export const weeklySchedule = [
 export const milestones = [
   { date: "July 2024", title: "The Discord opens", text: "A group of friends who wanted to get together and play start a Discord server. No roster, no ranks. Just a crew and a voice channel." },
   { date: "2024 – 2026", title: "The community grows", text: "Friends bring friends. The server builds slowly, one group at a time, into a community that shows up for each other in every game it plays." },
-  { date: "Aion", title: "The first guild website", text: "Aion is the first game the alliance officially builds a guild website for. Recruitment is open, and the alliance grows from here." },
+  { date: "Today", title: "The alliance website", text: "The alliance gets its own home: accounts, ranks, votes, and a page for every game we play. Recruitment is open, and the alliance grows from here." },
 ];
 
 /* ---------- Game pages ---------- */

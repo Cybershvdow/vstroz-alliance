@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { rules, identity, site } from "@/lib/site";
-import { CHAIN_OF_COMMAND, GUILD_RANKS, SPECIALTIES } from "@/lib/constants";
+import { CHAIN_OF_COMMAND, GUILD_RANKS, LEGION_GAMES, SPECIALTIES } from "@/lib/constants";
 import { Badge, ButtonLink, SectionHeading } from "@/components/ui";
 import { DiscordIcon } from "@/components/site/Icons";
 
@@ -89,10 +89,12 @@ export default function RulesPage() {
               <li className="py-3">
                 <span className="text-text">The alliance.</span> Everyone in the Discord is a Recruit (Tiro). Make an account here and you are a Member (Socius). Alliance ranks are the same in every game.
               </li>
-              <li className="py-3">
-                <span className="text-text">A game&apos;s guild.</span> Today that is the {site.legionName} in {site.legionGame}. You apply to it separately and it has its own ranks:{" "}
-                {GUILD_RANKS.map((r) => r.label).join(", ")}. An alliance rank does not carry over.
-              </li>
+              {LEGION_GAMES.length > 0 && (
+                <li className="py-3">
+                  <span className="text-text">A game&apos;s guild.</span> Today that is the {site.legionName} in {site.legionGame}. You apply to it separately and it has its own ranks:{" "}
+                  {GUILD_RANKS.map((r) => r.label).join(", ")}. An alliance rank does not carry over.
+                </li>
+              )}
             </ul>
             <p className="mt-4 text-sm text-muted">
               The alliance runs like a business. You take a question or an issue to the level above you, not straight to the top. A Captain

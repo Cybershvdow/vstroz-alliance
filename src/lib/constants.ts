@@ -202,7 +202,8 @@ export type GameEntry = {
 
 /** Add a game here and it appears in the application form with the right question set. */
 export const GAME_CATALOG: readonly GameEntry[] = [
-  { name: "Aion", genre: "MMO", enabled: true, legion: true, classes: GAME_CLASSES },
+  // Owner, 2026-12-12: Aion is off the site. Flip enabled back to true to bring it (and the legion) back.
+  { name: "Aion", genre: "MMO", enabled: false, legion: true, classes: GAME_CLASSES },
   { name: "Apex Legends", genre: "BATTLE_ROYALE", enabled: true },
   { name: "Enshrouded", genre: "OTHER", enabled: true },
   { name: "Project Zomboid", genre: "OTHER", enabled: true },

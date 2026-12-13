@@ -7,6 +7,7 @@ import type { CurrentUser } from "@/lib/auth";
 import { PortalNav } from "./PortalNav";
 import { avatarUrl } from "@/lib/avatar";
 import { SignOutButton } from "./SignOutButton";
+import { LEGION_GAMES } from "@/lib/constants";
 
 export type NavItem = { href: string; label: string; badge?: number };
 
@@ -43,7 +44,7 @@ export function PortalShell({
               <p className="truncate font-display text-lg font-bold uppercase leading-tight">{user.displayName}</p>
               <div className="flex flex-wrap gap-1">
                 <Badge tone={rank.tone}>{rank.full}</Badge>
-                {user.status === "APPROVED" && <Badge tone="success">Legion</Badge>}
+                {LEGION_GAMES.length > 0 && user.status === "APPROVED" && <Badge tone="success">Legion</Badge>}
               </div>
               <Link href="/dashboard/profile#profile-picture" className="inline-block py-2 text-xs text-muted underline-offset-4 hover:text-text hover:underline">
                 {user.avatarAt ? "Change picture" : "Add a picture"}

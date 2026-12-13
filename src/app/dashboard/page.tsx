@@ -8,13 +8,14 @@ import { Badge, ButtonLink, Card, EmptyState, PageHeader, Stat, statusTone } fro
 import { Countdown } from "@/components/site/Countdown";
 import { GameTag } from "@/components/site/GameTag";
 import { DiscordButton } from "@/components/site/DiscordButton";
+import { LEGION_GAMES } from "@/lib/constants";
 
 export default async function DashboardPage() {
   const me = await requireUser();
   const inLegion = me.status === "APPROVED";
   const myGames = playedGamesOf(me);
   // The Aion guild card only shows to people it concerns: they play Aion or have applied.
-  const showLegion = !inLegion && (!!me.appliedAt || me.status === "DENIED" || myGames.includes(site.legionGame));
+  const showLegion = LEGION_GAMES.length > 0 && !inLegion && (!!me.appliedAt || me.status === "DENIED" || myGames.includes(site.legionGame));
   const now = new Date();
 
   const [announcements, upcoming, mySignups, myRoleApps, memberCount] = await Promise.all([

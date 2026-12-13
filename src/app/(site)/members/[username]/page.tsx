@@ -18,6 +18,7 @@ import { GameStats } from "@/components/site/GameStats";
 import { GameTag } from "@/components/site/GameTag";
 import { refreshApexStats } from "@/lib/apex";
 import { refreshSteamStats } from "@/lib/steam";
+import { LEGION_GAMES } from "@/lib/constants";
 
 export const dynamic = "force-dynamic";
 
@@ -93,7 +94,7 @@ export default async function MemberProfilePage({ params, searchParams }: Props)
 
   // The rank belongs to the alliance; the legion is a separate tag.
   const rank = allianceRank(user);
-  const inLegion = user.status === "APPROVED";
+  const inLegion = LEGION_GAMES.length > 0 && user.status === "APPROVED";
   const mine = !!me && me.id === user.id;
   const discordHandle = user.discordUsername ?? user.discord;
   const socials = parseSocials(user.socials);

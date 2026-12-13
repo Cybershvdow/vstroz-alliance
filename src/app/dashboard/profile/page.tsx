@@ -15,6 +15,7 @@ import { avatarUrl, bannerUrl } from "@/lib/avatar";
 import { unlinkSteamAction } from "@/lib/actions/accounts";
 import { steamConfigured } from "@/lib/steam";
 import { apexConfigured } from "@/lib/apex";
+import { LEGION_GAMES } from "@/lib/constants";
 
 export default async function ProfilePage({ searchParams }: { searchParams: Promise<{ discord?: string; steam?: string; welcome?: string }> }) {
   const me = await requireUser();
@@ -33,7 +34,7 @@ export default async function ProfilePage({ searchParams }: { searchParams: Prom
               : undefined;
   const inLegion = me.status === "APPROVED";
   // The Aion guild only comes up for people it concerns: they play Aion, applied, or are in it.
-  const showLegion = inLegion || !!me.appliedAt || playedGamesOf(me).includes(site.legionGame);
+  const showLegion = LEGION_GAMES.length > 0 && (inLegion || !!me.appliedAt || playedGamesOf(me).includes(site.legionGame));
   const rank = allianceRank(me);
   const discordMsg =
     discord === "linked" ? "Discord connected." : discord === "taken" ? "That Discord account is already connected to another member." : undefined;

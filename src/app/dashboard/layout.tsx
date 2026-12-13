@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { requireUser } from "@/lib/auth";
 import { isOfficer } from "@/lib/constants";
 import { PortalShell, type NavItem } from "@/components/portal/PortalShell";
+import { LEGION_GAMES } from "@/lib/constants";
 
 export const metadata: Metadata = { title: "Member portal" };
 
@@ -26,7 +27,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
     { href: "/dashboard/media", label: "Post content" },
     { href: "/dashboard/profile", label: "Profile" },
     // The Aion guild is one game among many, so it sits at the end of the menu.
-    { href: "/dashboard/legion", label: inLegion ? "Vstroz Legion" : "Aion guild" },
+    ...(LEGION_GAMES.length ? [{ href: "/dashboard/legion", label: inLegion ? "Vstroz Legion" : "Aion guild" }] : []),
   ];
   // Captain and General are alliance ranks: the command center does not depend on legion status.
   if (!user.discordLeftAt && isOfficer(user.role)) items.push({ href: "/admin", label: "Command center" });
